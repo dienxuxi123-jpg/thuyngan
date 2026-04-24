@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc Mừng Sinh Nhật Thuý Ngân 🎂</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;overflow-x:hidden;font-family:'Playfair Display',serif}
+
+#envelope-scene{
+  min-height:100vh;
+  background:linear-gradient(135deg,#1a0a2e,#2d1b4e 40%,#1e3a5f 70%,#0d2137);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:40px 20px;cursor:pointer;
+  transition:opacity .8s;
+}
+.star-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.star-dot{position:absolute;background:#fff;border-radius:50%;animation:tw var(--d) ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
+
+.env-wrap{position:relative;width:360px;height:230px;perspective:900px;cursor:pointer;z-index:2}
+
+.env-body{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,#fce4ec,#f8bbd0,#e91e63 140%);
+  border-radius:8px 8px 14px 14px;
+  border:2.5px solid #c2185b;
+  box-shadow:0 16px 50px rgba(0,0,0,.5),0 0 60px rgba(233,30,99,.2);
+}
+.env-lines{position:absolute;inset:0;overflow:hidden;border-radius:8px}
+.env-lines::before,.env-lines::after{
+  content:'';position:absolute;width:200%;height:1.5px;background:rgba(255,255,255,.2);
+  transform-origin:left center;
+}
+.env-lines::before{top:50%;left:-10%;transform:rotate(35deg)}
+.env-lines::after{top:50%;left:-10%;transform:rotate(-35deg)}
+.env-label{position:absolute;top:16px;left:50%;transform:translateX(-50%);font-size:11px;color:rgba(255,255,255,.55);letter-spacing:3px;font-family:sans-serif;white-space:nowrap}
+
+.env-flap{
+  position:absolute;top:0;left:0;right:0;height:56%;
+  transform-origin:top center;
+  transform:rotateX(0deg);
+  transition:transform 1s cubic-bezier(.4,0,.2,1);
+  transform-style:preserve-3d;
+  z-index:10;
+}
+.flap-front{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,#f48fb1,#e91e63 85%);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  border-radius:8px 8px 0 0;
+  backface-visibility:hidden;
+}
+.flap-back{
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,#fce4ec,#f8bbd0);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform:rotateX(180deg);
+  backface-visibility:hidden;
+}
+
+.env-seal{
+  position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);
+  width:52px;height:52px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#FFD700,#ff8c00 80%);
+  border:2.5px solid #fff;z-index:20;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;box-shadow:0 0 16px rgba(255,140,0,.8);
+  transition:transform .4s,opacity .5s;
+}
+
+.env-card-peek{
+  position:absolute;bottom:10px;left:18px;right:18px;
+  height:88px;
+  background:linear-gradient(180deg,#fff9fb,#fce4ec);
+  border-radius:5px;border:1px solid #f8bbd0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Dancing Script',cursive;font-size:15px;color:#880e4f;
+  text-align:center;line-height:1.6;padding:10px;
+  transform:translateY(6px);opacity:0;transition:transform .6s .5s,opacity .6s .5s;
+}
+
+.open-hint{
+  color:#f8bbd0;margin-top:26px;
+  animation:pulse 1.8s ease-in-out infinite;
+  font-family:'Dancing Script',cursive;font-size:20px;
+  z-index:2;transition:opacity .4s;
+}
+@keyframes pulse{0%,100%{opacity:.5;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+
+.env-wrap.opening .env-flap{transform:rotateX(-185deg)}
+.env-wrap.opening .env-seal{transform:translate(-50%,-50%) scale(0);opacity:0}
+.env-wrap.opening .env-card-peek{transform:translateY(-32px);opacity:1}
+
+#main-scene{
+  display:none;opacity:0;
+  background:linear-gradient(135deg,#1a0a2e,#2d1b4e 40%,#1e3a5f 70%,#0d2137);
+  min-height:100vh;padding:30px 20px 50px;
+  flex-direction:column;align-items:center;
+  transition:opacity .9s;position:relative;
+}
+#main-scene.visible{display:flex;opacity:1}
+
+.main-title{
+  font-family:'Dancing Script',cursive;font-size:3rem;color:#FFD700;
+  text-align:center;margin-bottom:26px;z-index:1;
+  animation:glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px rgba(255,215,0,.6),0 0 20px rgba(255,165,0,.3)}
+  to{text-shadow:0 0 28px rgba(255,215,0,1),0 0 55px rgba(255,165,0,.7),0 0 90px rgba(255,100,0,.4)}
+}
+
+.main-flex{display:flex;align-items:flex-end;justify-content:center;gap:40px;flex-wrap:wrap;width:100%;max-width:900px;z-index:1}
+
+.audio-bar{
+  margin:28px auto 0;max-width:500px;width:100%;z-index:1;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,215,0,.35);
+  border-radius:18px;padding:20px 26px;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  backdrop-filter:blur(8px);
+}
+.audio-title{color:#FFD700;font-family:'Dancing Script',cursive;font-size:1.25rem}
+.audio-controls{display:flex;align-items:center;gap:16px;width:100%}
+.play-btn{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#ff69b4,#e91e63);
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 20px rgba(233,30,99,.55);transition:transform .15s;flex-shrink:0;
+  font-size:22px;color:#fff;
+}
+.play-btn:hover{transform:scale(1.12)}
+.play-btn:active{transform:scale(.95)}
+.progress-wrap{flex:1;display:flex;flex-direction:column;gap:7px}
+.progress-bar{width:100%;height:7px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;cursor:pointer}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#ff69b4,#FFD700);border-radius:4px;transition:width .1s linear}
+.time-row{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.5)}
+.note-anim{display:flex;gap:5px;align-items:flex-end;height:28px}
+.bar-anim{width:5px;border-radius:3px;background:#ff69b4;animation:barUp .9s ease-in-out infinite alternate}
+.bar-anim:nth-child(1){height:14px;animation-delay:0s}
+.bar-anim:nth-child(2){height:22px;animation-delay:.18s}
+.bar-anim:nth-child(3){height:10px;animation-delay:.32s}
+.bar-anim:nth-child(4){height:18px;animation-delay:.12s}
+.bar-anim:nth-child(5){height:24px;animation-delay:.28s}
+.bar-anim.paused{animation-play-state:paused}
+@keyframes barUp{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+
+.wish-box{
+  margin-top:32px;max-width:700px;width:100%;text-align:center;z-index:1;
+  padding:30px 40px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,215,0,.3);border-radius:22px;
+  position:relative;overflow:hidden;backdrop-filter:blur(6px);
+}
+.wish-box::before{
+  content:'';position:absolute;inset:-2px;
+  background:linear-gradient(45deg,#FFD700,#FF69B4,#9B59B6,#3498DB,#FFD700);
+  background-size:400%;border-radius:24px;z-index:-1;
+  animation:borderRun 4s linear infinite;
+}
+@keyframes borderRun{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.wish-text{color:#f0e6ff;font-size:1.05rem;line-height:1.95;font-style:italic}
+.wish-text strong{color:#FFD700;font-style:normal;font-family:'Dancing Script',cursive;font-size:1.3rem}
+.wish-from{margin-top:16px;color:#FFB6C1;font-family:'Dancing Script',cursive;font-size:1.45rem}
+
+.confetti-piece{position:fixed;border-radius:2px;animation:fall linear infinite;pointer-events:none;z-index:9999}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+@keyframes flicker{
+  0%,100%{opacity:1;transform:scaleX(1) scaleY(1)}
+  25%{opacity:.85;transform:scaleX(.9) scaleY(1.1)}
+  50%{opacity:1;transform:scaleX(1.1) scaleY(.95)}
+  75%{opacity:.9;transform:scaleX(.95) scaleY(1.05)}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ENVELOPE SCENE ===== -->
+<div id="envelope-scene" onclick="openEnvelope()">
+  <div class="star-bg" id="starBg"></div>
+
+  <div style="text-align:center;margin-bottom:32px;z-index:2">
+    <div style="font-family:'Dancing Script',cursive;font-size:1.6rem;color:#f8bbd0;text-shadow:0 0 12px rgba(255,150,200,.5)">Có một điều bất ngờ dành cho</div>
+    <div style="font-family:'Dancing Script',cursive;font-size:3.2rem;color:#FFD700;text-shadow:0 0 22px rgba(255,215,0,.8);animation:glow 2s ease-in-out infinite alternate">Thuý Ngân 🌷</div>
+  </div>
+
+  <div class="env-wrap" id="envWrap">
+    <div class="env-body">
+      <div class="env-lines"></div>
+      <div class="env-label">✦ &nbsp; T H I Ế P &nbsp; S I N H &nbsp; N H Ậ T &nbsp; ✦</div>
+      <!-- decorative diamonds on body -->
+      <div style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:10px">
+        <span style="color:rgba(255,255,255,.3);font-size:14px">♦</span>
+        <span style="color:rgba(255,255,255,.5);font-size:14px">♦</span>
+        <span style="color:rgba(255,255,255,.3);font-size:14px">♦</span>
+      </div>
+    </div>
+    <div class="env-flap" id="envFlap">
+      <div class="flap-front"></div>
+      <div class="flap-back"></div>
+    </div>
+    <div class="env-seal" id="envSeal">💌</div>
+    <div class="env-card-peek" id="envCard">
+      🎂 Chúc mừng sinh nhật<br><span style="font-size:18px;color:#c2185b">Thuý Ngân</span> yêu quý! 🌷
+    </div>
+  </div>
+
+  <div class="open-hint" id="openHint">✨ Nhấn để mở thiệp ✨</div>
+</div>
+
+<!-- ===== MAIN SCENE ===== -->
+<div id="main-scene">
+  <div class="star-bg" id="starBg2"></div>
+
+  <div class="main-title">✨ Chúc Mừng Sinh Nhật ✨</div>
+
+  <div class="main-flex">
+    <!-- CAKE -->
+    <div>
+      <svg width="310" height="470" viewBox="0 0 320 480" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="pg" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#f8f8f0"/><stop offset="100%" stop-color="#c8c0a8"/></radialGradient>
+          <radialGradient id="t3g" cx="50%" cy="30%" r="60%"><stop offset="0%" stop-color="#ffe8f5"/><stop offset="100%" stop-color="#f9b4d8"/></radialGradient>
+          <radialGradient id="t2g" cx="50%" cy="30%" r="60%"><stop offset="0%" stop-color="#e8f4ff"/><stop offset="100%" stop-color="#93c5fd"/></radialGradient>
+          <radialGradient id="t1g" cx="50%" cy="30%" r="60%"><stop offset="0%" stop-color="#fff8e0"/><stop offset="100%" stop-color="#fbbf24"/></radialGradient>
+        </defs>
+        <ellipse cx="160" cy="435" rx="105" ry="18" fill="#d4c9a0" opacity=".5"/>
+        <ellipse cx="160" cy="430" rx="108" ry="16" fill="url(#pg)" stroke="#b8a870" stroke-width="1.5"/>
+        <rect x="50" y="330" width="220" height="95" rx="6" fill="url(#t1g)"/>
+        <ellipse cx="160" cy="330" rx="110" ry="14" fill="#fff0b0" stroke="#f59e0b" stroke-width="1.5"/>
+        <ellipse cx="160" cy="425" rx="110" ry="14" fill="#e5a800" opacity=".6"/>
+        <path d="M50,330 Q60,318 70,330 Q80,318 90,330 Q100,318 110,330 Q120,318 130,330 Q140,318 150,330 Q160,318 170,330 Q180,318 190,330 Q200,318 210,330 Q220,318 230,330 Q240,318 250,330 Q260,318 270,330" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+        <path d="M95,358 Q103,362 103,370 Q103,378 95,382 Q87,378 87,370 Q87,362 95,358Z" fill="#ff6b9d"/>
+        <path d="M95,362 Q99,365 99,370 Q99,375 95,377 Q91,375 91,370 Q91,365 95,362Z" fill="#ff8fb3"/>
+        <path d="M160,363 Q168,367 168,375 Q168,383 160,387 Q152,383 152,375 Q152,367 160,363Z" fill="#e91e8c"/>
+        <path d="M160,367 Q164,370 164,375 Q164,380 160,382 Q156,380 156,375 Q156,370 160,367Z" fill="#ff6bb5"/>
+        <path d="M225,358 Q233,362 233,370 Q233,378 225,382 Q217,378 217,370 Q217,362 225,358Z" fill="#ff6b9d"/>
+        <path d="M225,362 Q229,365 229,370 Q229,375 225,377 Q221,375 221,370 Q221,365 225,362Z" fill="#ff8fb3"/>
+        <ellipse cx="82" cy="370" rx="5" ry="9" fill="#4ade80" transform="rotate(-30,82,370)"/>
+        <ellipse cx="108" cy="367" rx="5" ry="9" fill="#22c55e" transform="rotate(25,108,367)"/>
+        <ellipse cx="147" cy="373" rx="5" ry="9" fill="#4ade80" transform="rotate(-20,147,373)"/>
+        <ellipse cx="173" cy="373" rx="5" ry="9" fill="#22c55e" transform="rotate(20,173,373)"/>
+        <ellipse cx="212" cy="370" rx="5" ry="9" fill="#4ade80" transform="rotate(-30,212,370)"/>
+        <ellipse cx="238" cy="367" rx="5" ry="9" fill="#22c55e" transform="rotate(25,238,367)"/>
+        <rect x="50" y="405" width="220" height="12" rx="3" fill="#f59e0b" opacity=".7"/>
+        <rect x="50" y="408" width="220" height="4" rx="2" fill="#fde68a"/>
+        <rect x="80" y="230" width="160" height="100" rx="6" fill="url(#t2g)"/>
+        <ellipse cx="160" cy="230" rx="80" ry="11" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+        <ellipse cx="160" cy="330" rx="80" ry="11" fill="#3b82f6" opacity=".4"/>
+        <path d="M80,230 Q88,220 96,230 Q104,220 112,230 Q120,220 128,230 Q136,220 144,230 Q152,220 160,230 Q168,220 176,230 Q184,220 192,230 Q200,220 208,230 Q216,220 224,230 Q232,220 240,230" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <g fill="white" opacity=".85">
+          <circle cx="87" cy="290" r="4"/><circle cx="100" cy="285" r="3"/>
+          <circle cx="113" cy="290" r="4"/><circle cx="126" cy="285" r="3"/>
+          <circle cx="139" cy="290" r="4"/><circle cx="152" cy="285" r="3"/>
+          <circle cx="165" cy="290" r="4"/><circle cx="178" cy="285" r="3"/>
+          <circle cx="191" cy="290" r="4"/><circle cx="204" cy="285" r="3"/>
+          <circle cx="217" cy="290" r="4"/><circle cx="230" cy="285" r="3"/>
+        </g>
+        <rect x="80" y="318" width="160" height="10" rx="3" fill="#60a5fa" opacity=".6"/>
+        <rect x="105" y="150" width="110" height="82" rx="6" fill="url(#t3g)"/>
+        <ellipse cx="160" cy="150" rx="55" ry="9" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+        <ellipse cx="160" cy="232" rx="55" ry="9" fill="#ec4899" opacity=".35"/>
+        <path d="M105,150 Q113,141 121,150 Q129,141 137,150 Q145,141 153,150 Q161,141 169,150 Q177,141 185,150 Q193,141 201,150 Q209,141 215,150" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="160" y="180" text-anchor="middle" font-family="'Dancing Script',cursive" font-size="19" font-weight="700" fill="#9b1c6a" letter-spacing="1">Thuý Ngân</text>
+        <text x="160" y="200" text-anchor="middle" font-family="'Dancing Script',cursive" font-size="13" fill="#d946a8">✿ 28.08 ✿</text>
+        <text x="115" y="220" font-size="11" fill="#ec4899">♥</text>
+        <text x="197" y="220" font-size="11" fill="#ec4899">♥</text>
+        <rect x="105" y="220" width="110" height="8" rx="2" fill="#ec4899" opacity=".55"/>
+        <rect x="130" y="116" width="9" height="36" rx="3" fill="#facc15"/>
+        <rect x="148" y="112" width="9" height="40" rx="3" fill="#f87171"/>
+        <rect x="166" y="116" width="9" height="36" rx="3" fill="#a78bfa"/>
+        <rect x="184" y="112" width="9" height="40" rx="3" fill="#34d399"/>
+        <g style="animation:flicker .5s ease-in-out infinite alternate;transform-origin:134px 112px">
+          <ellipse cx="134" cy="108" rx="5" ry="8" fill="#ff9500" opacity=".9"/>
+          <ellipse cx="134" cy="110" rx="3" ry="5" fill="#ffdd00"/>
+          <ellipse cx="134" cy="112" rx="1.5" ry="2.5" fill="white" opacity=".8"/>
+        </g>
+        <g style="animation:flicker .4s .1s ease-in-out infinite alternate;transform-origin:152px 108px">
+          <ellipse cx="152" cy="104" rx="5" ry="8" fill="#ff6600" opacity=".9"/>
+          <ellipse cx="152" cy="106" rx="3" ry="5" fill="#ffcc00"/>
+          <ellipse cx="152" cy="108" rx="1.5" ry="2.5" fill="white" opacity=".8"/>
+        </g>
+        <g style="animation:flicker .6s .05s ease-in-out infinite alternate;transform-origin:170px 112px">
+          <ellipse cx="170" cy="108" rx="5" ry="8" fill="#ff9500" opacity=".9"/>
+          <ellipse cx="170" cy="110" rx="3" ry="5" fill="#ffee00"/>
+          <ellipse cx="170" cy="112" rx="1.5" ry="2.5" fill="white" opacity=".8"/>
+        </g>
+        <g style="animation:flicker .45s .15s ease-in-out infinite alternate;transform-origin:188px 108px">
+          <ellipse cx="188" cy="104" rx="5" ry="8" fill="#ff4400" opacity=".9"/>
+          <ellipse cx="188" cy="106" rx="3" ry="5" fill="#ffaa00"/>
+          <ellipse cx="188" cy="108" rx="1.5" ry="2.5" fill="white" opacity=".8"/>
+        </g>
+        <line x1="134" y1="116" x2="134" y2="113" stroke="#4a2000" stroke-width="1.2"/>
+        <line x1="152" y1="112" x2="152" y2="109" stroke="#4a2000" stroke-width="1.2"/>
+        <line x1="170" y1="116" x2="170" y2="113" stroke="#4a2000" stroke-width="1.2"/>
+        <line x1="188" y1="112" x2="188" y2="109" stroke="#4a2000" stroke-width="1.2"/>
+        <rect x="130" y="425" width="60" height="10" rx="5" fill="#c8a86b"/>
+        <g fill="#FFD700" opacity=".8">
+          <polygon points="45,200 47,206 53,206 48,210 50,216 45,212 40,216 42,210 37,206 43,206"/>
+          <polygon points="275,250 277,256 283,256 278,260 280,266 275,262 270,266 272,260 267,256 273,256"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BOUQUET -->
+    <div>
+      <svg width="280" height="470" viewBox="0 0 290 480" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="tP" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#ffb6c1"/><stop offset="50%" stop-color="#ff69b4"/><stop offset="100%" stop-color="#c2185b"/></radialGradient>
+          <radialGradient id="tR" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#ff8a80"/><stop offset="50%" stop-color="#f44336"/><stop offset="100%" stop-color="#8b0000"/></radialGradient>
+          <radialGradient id="tU" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#e1bee7"/><stop offset="50%" stop-color="#ab47bc"/><stop offset="100%" stop-color="#4a148c"/></radialGradient>
+          <radialGradient id="tO" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#ffccbc"/><stop offset="50%" stop-color="#ff7043"/><stop offset="100%" stop-color="#bf360c"/></radialGradient>
+          <radialGradient id="tY" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#fff9c4"/><stop offset="50%" stop-color="#ffee58"/><stop offset="100%" stop-color="#f57f17"/></radialGradient>
+          <radialGradient id="wP" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="#fce4ec"/><stop offset="60%" stop-color="#f8bbd9"/><stop offset="100%" stop-color="#e91e63" stop-opacity=".7"/></radialGradient>
+          <radialGradient id="wG" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="#e8f5e9"/><stop offset="60%" stop-color="#c8e6c9"/><stop offset="100%" stop-color="#388e3c" stop-opacity=".7"/></radialGradient>
+        </defs>
+        <path d="M145,310 Q143,270 140,230 Q138,200 135,170" stroke="#2e7d32" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M140,240 Q120,230 115,215 Q130,222 140,240Z" fill="#388e3c"/>
+        <path d="M141,255 Q160,245 163,228 Q150,238 141,255Z" fill="#43a047"/>
+        <path d="M130,315 Q120,275 108,235 Q100,205 95,178" stroke="#1b5e20" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <path d="M108,248 Q88,240 82,224 Q98,232 108,248Z" fill="#2e7d32"/>
+        <path d="M158,308 Q162,268 165,228 Q168,200 172,172" stroke="#33691e" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <path d="M165,242 Q185,232 190,216 Q174,225 165,242Z" fill="#558b2f"/>
+        <path d="M115,320 Q100,278 85,240 Q75,210 68,185" stroke="#2e7d32" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M84,252 Q64,244 57,228 Q73,236 84,252Z" fill="#388e3c"/>
+        <path d="M170,316 Q183,276 195,238 Q203,208 208,183" stroke="#1b5e20" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M197,250 Q217,242 222,226 Q206,234 197,250Z" fill="#2e7d32"/>
+        <path d="M100,325 Q82,285 65,245 Q52,214 46,190" stroke="#33691e" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+        <path d="M180,322 Q197,282 213,244 Q224,214 230,190" stroke="#2e7d32" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+        <g transform="translate(135,170)">
+          <ellipse cx="0" cy="18" rx="12" ry="20" fill="url(#tP)" transform="rotate(-8)"/>
+          <ellipse cx="0" cy="18" rx="12" ry="20" fill="url(#tP)" transform="rotate(8)"/>
+          <ellipse cx="0" cy="16" rx="10" ry="22" fill="url(#tP)"/>
+          <path d="M-10,10 Q0,-5 10,10 Q5,-2 0,-8 Q-5,-2 -10,10Z" fill="#ff80ab" opacity=".7"/>
+          <path d="M-3,5 Q0,0 3,5 Q1,8 0,15 Q-1,8 -3,5Z" fill="#fff" opacity=".3"/>
+        </g>
+        <g transform="translate(95,178)">
+          <ellipse cx="0" cy="18" rx="11" ry="19" fill="url(#tR)" transform="rotate(-10)"/>
+          <ellipse cx="0" cy="18" rx="11" ry="19" fill="url(#tR)" transform="rotate(10)"/>
+          <ellipse cx="0" cy="16" rx="9" ry="21" fill="url(#tR)"/>
+          <path d="M-9,10 Q0,-4 9,10 Q4,-1 0,-7 Q-4,-1 -9,10Z" fill="#ff5252" opacity=".8"/>
+        </g>
+        <g transform="translate(172,172)">
+          <ellipse cx="0" cy="18" rx="11" ry="19" fill="url(#tU)" transform="rotate(8)"/>
+          <ellipse cx="0" cy="18" rx="11" ry="19" fill="url(#tU)" transform="rotate(-8)"/>
+          <ellipse cx="0" cy="16" rx="9" ry="21" fill="url(#tU)"/>
+          <path d="M-9,10 Q0,-4 9,10 Q4,-1 0,-7 Q-4,-1 -9,10Z" fill="#ce93d8" opacity=".8"/>
+        </g>
+        <g transform="translate(68,185)">
+          <ellipse cx="0" cy="17" rx="10" ry="18" fill="url(#tO)" transform="rotate(-15)"/>
+          <ellipse cx="0" cy="17" rx="10" ry="18" fill="url(#tO)" transform="rotate(5)"/>
+          <ellipse cx="0" cy="15" rx="8" ry="20" fill="url(#tO)"/>
+        </g>
+        <g transform="translate(208,183)">
+          <ellipse cx="0" cy="17" rx="10" ry="18" fill="url(#tY)" transform="rotate(15)"/>
+          <ellipse cx="0" cy="17" rx="10" ry="18" fill="url(#tY)" transform="rotate(-5)"/>
+          <ellipse cx="0" cy="15" rx="8" ry="20" fill="url(#tY)"/>
+        </g>
+        <g transform="translate(46,190)">
+          <ellipse cx="0" cy="14" rx="9" ry="16" fill="url(#tP)" opacity=".85" transform="rotate(-18)"/>
+          <ellipse cx="0" cy="12" rx="7.5" ry="18" fill="url(#tP)" opacity=".85"/>
+        </g>
+        <g transform="translate(230,190)">
+          <ellipse cx="0" cy="14" rx="9" ry="16" fill="url(#tU)" opacity=".85" transform="rotate(18)"/>
+          <ellipse cx="0" cy="12" rx="7.5" ry="18" fill="url(#tU)" opacity=".85"/>
+        </g>
+        <g fill="white" opacity=".7">
+          <circle cx="75" cy="200" r="2.5"/><circle cx="83" cy="194" r="2"/><circle cx="91" cy="202" r="2.5"/>
+          <circle cx="118" cy="195" r="2"/><circle cx="125" cy="188" r="2.5"/><circle cx="133" cy="196" r="2"/>
+          <circle cx="153" cy="190" r="2.5"/><circle cx="161" cy="183" r="2"/><circle cx="169" cy="191" r="2.5"/>
+          <circle cx="188" cy="197" r="2"/><circle cx="196" cy="190" r="2.5"/><circle cx="204" cy="198" r="2"/>
+        </g>
+        <path d="M78,320 Q80,340 70,380 Q65,420 68,455 L215,455 Q218,420 213,380 Q206,340 210,320 Q175,312 145,314 Q115,312 78,320Z" fill="url(#wG)" opacity=".7"/>
+        <path d="M85,318 Q88,340 78,380 Q72,418 75,452 L210,452 Q213,418 207,380 Q200,340 203,318 Q172,310 145,312 Q118,310 85,318Z" fill="url(#wP)"/>
+        <line x1="85" y1="360" x2="203" y2="360" stroke="#f8bbd9" stroke-width="1.5" opacity=".5"/>
+        <line x1="80" y1="385" x2="208" y2="385" stroke="#f8bbd9" stroke-width="1.5" opacity=".5"/>
+        <line x1="77" y1="410" x2="210" y2="410" stroke="#f8bbd9" stroke-width="1.5" opacity=".5"/>
+        <path d="M100,338 Q120,330 145,332 Q170,330 190,338" stroke="#c2185b" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M145,332 Q130,310 120,318 Q115,326 128,330 Q137,332 145,332Z" fill="#e91e63"/>
+        <path d="M145,332 Q160,310 170,318 Q175,326 162,330 Q153,332 145,332Z" fill="#e91e63"/>
+        <ellipse cx="145" cy="332" rx="7" ry="6" fill="#c2185b"/>
+        <ellipse cx="145" cy="331" rx="4" ry="3" fill="#ff4081"/>
+        <path d="M140,335 Q130,350 120,355 Q128,358 140,345Z" fill="#e91e63"/>
+        <path d="M150,335 Q160,350 170,355 Q162,358 150,345Z" fill="#e91e63"/>
+        <path d="M85,318 Q90,308 97,318 Q104,308 111,318 Q118,308 125,318 Q132,308 139,318 Q146,308 153,318 Q160,308 167,318 Q174,308 181,318 Q188,308 195,318 Q200,308 203,318" fill="none" stroke="#f8bbd9" stroke-width="2.5" opacity=".8"/>
+        <g fill="#fff" opacity=".3">
+          <circle cx="92" cy="370" r="3.5"/><circle cx="110" cy="395" r="3"/>
+          <circle cx="130" cy="420" r="3.5"/><circle cx="160" cy="405" r="3"/>
+          <circle cx="180" cy="375" r="3.5"/>
+        </g>
+        <g fill="#FFD700" opacity=".9">
+          <polygon points="30,280 32,286 38,286 33,290 35,296 30,292 25,296 27,290 22,286 28,286"/>
+          <polygon points="255,275 257,280 263,280 258,284 260,289 255,285 250,289 252,284 247,280 253,280"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- AUDIO BAR -->
+  <div class="audio-bar">
+    <div class="audio-title">🎵 Happy Birthday — Thuý Ngân 🎂</div>
+    <div class="audio-controls">
+      <button class="play-btn" id="playBtn" onclick="toggleMusic()">▶</button>
+      <div class="progress-wrap">
+        <div class="progress-bar" onclick="seekMusic(event)">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="time-row">
+          <span id="curTime">0:00</span>
+          <span id="totTime">0:30</span>
+        </div>
+      </div>
+      <div class="note-anim" id="noteAnim">
+        <div class="bar-anim paused"></div>
+        <div class="bar-anim paused"></div>
+        <div class="bar-anim paused"></div>
+        <div class="bar-anim paused"></div>
+        <div class="bar-anim paused"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WISH -->
+  <div class="wish-box">
+    <p class="wish-text">
+      Chúc cậu một ngày sinh nhật thật tràn ngập niềm vui và yêu thương! 🌷<br><br>
+      Ngày 28 tháng 8 này, mong cậu nhận được thật nhiều nụ cười và những khoảnh khắc đáng nhớ mãi trong tim. Tuổi mới đến, hãy để mọi ước mơ của cậu bừng sáng như những ngọn nến lung linh, ấm áp và đầy hy vọng.<br><br>
+      Chúc cậu luôn xinh đẹp, rạng rỡ và hạnh phúc như những bông tulip đang khoe sắc — vươn lên mạnh mẽ, tỏa hương thơm ngát giữa cuộc đời! 🎂✨
+    </p>
+    <p class="wish-from">— Từ olong, với cả trái tim 💖</p>
+  </div>
+</div>
+
+<script>
+let opened = false;
+let audioCtx = null, isPlaying = false;
+let musicStartTime = 0, musicOffset = 0;
+let scheduledNodes = [], totalDuration = 0;
+let progressInterval = null;
+
+function openEnvelope() {
+  if (opened) return;
+  opened = true;
+  document.getElementById('envWrap').classList.add('opening');
+  document.getElementById('openHint').style.opacity = '0';
+  setTimeout(() => {
+    const es = document.getElementById('envelope-scene');
+    es.style.opacity = '0';
+    setTimeout(() => {
+      es.style.display = 'none';
+      const ms = document.getElementById('main-scene');
+      ms.style.display = 'flex';
+      requestAnimationFrame(() => requestAnimationFrame(() => ms.classList.add('visible')));
+      spawnStars('starBg2');
+      spawnConfetti();
+      setTimeout(() => autoPlayMusic(), 900);
+    }, 850);
+  }, 1500);
+}
+
+function spawnStars(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('div');
+    s.className = 'star-dot';
+    const sz = Math.random() * 3 + 1;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(Math.random()*2+1).toFixed(1)}s;animation-delay:${(Math.random()*3).toFixed(1)}s`;
+    el.appendChild(s);
+  }
+}
+spawnStars('starBg');
+
+function spawnConfetti() {
+  const colors = ['#FFD700','#FF69B4','#9B59B6','#3498DB','#2ECC71','#FF6B6B','#FFB347','#fff'];
+  for (let i = 0; i < 55; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    c.style.cssText = `left:${Math.random()*100}%;background:${color};animation-duration:${(Math.random()*5+3).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s;width:${Math.random()*7+4}px;height:${Math.random()*7+4}px;border-radius:${Math.random()>.5?'50%':'2px'}`;
+    document.body.appendChild(c);
+  }
+}
+
+const HB = [
+  {n:'G4',d:.375},{n:'G4',d:.125},{n:'A4',d:.5},{n:'G4',d:.5},{n:'C5',d:.5},{n:'B4',d:1},
+  {n:'G4',d:.375},{n:'G4',d:.125},{n:'A4',d:.5},{n:'G4',d:.5},{n:'D5',d:.5},{n:'C5',d:1},
+  {n:'G4',d:.375},{n:'G4',d:.125},{n:'G5',d:.5},{n:'E5',d:.5},{n:'C5',d:.5},{n:'B4',d:.5},{n:'A4',d:.75},
+  {n:'F5',d:.375},{n:'F5',d:.125},{n:'E5',d:.5},{n:'C5',d:.5},{n:'D5',d:.5},{n:'C5',d:1.25}
+];
+const FREQ = {C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+
+function scheduleNotes(startAt, fromOff) {
+  scheduledNodes = [];
+  let t = startAt, elapsed = 0;
+  const beat = 60 / 108;
+  totalDuration = HB.reduce((s,n) => s + n.d * beat, 0);
+  for (const note of HB) {
+    const dur = note.d * beat;
+    if (elapsed + dur > fromOff) {
+      const ns = t + Math.max(0, fromOff - elapsed);
+      const nd = dur - Math.max(0, fromOff - elapsed);
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const osc2 = audioCtx.createOscillator();
+      const gain2 = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc2.connect(gain2); gain2.connect(audioCtx.destination);
+      osc.type = 'sine'; osc.frequency.value = FREQ[note.n] || 440;
+      osc2.type = 'triangle'; osc2.frequency.value = (FREQ[note.n] || 440) * 2;
+      gain.gain.setValueAtTime(0,ns);
+      gain.gain.linearRampToValueAtTime(0.3,ns+0.03);
+      gain.gain.setValueAtTime(0.3,ns+nd-0.05);
+      gain.gain.linearRampToValueAtTime(0,ns+nd);
+      gain2.gain.setValueAtTime(0,ns);
+      gain2.gain.linearRampToValueAtTime(0.08,ns+0.03);
+      gain2.gain.setValueAtTime(0.08,ns+nd-0.05);
+      gain2.gain.linearRampToValueAtTime(0,ns+nd);
+      osc.start(ns); osc.stop(ns+nd);
+      osc2.start(ns); osc2.stop(ns+nd);
+      scheduledNodes.push({osc,gain},{osc:osc2,gain:gain2});
+    }
+    elapsed += dur; t += dur;
+  }
+}
+
+function stopAll() {
+  scheduledNodes.forEach(({osc}) => { try{osc.stop()}catch(e){} });
+  scheduledNodes = [];
+}
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function autoPlayMusic() {
+  try {
+    initAudio();
+    if (audioCtx.state === 'suspended') { audioCtx.resume().then(startPlay); return; }
+    startPlay();
+  } catch(e){}
+}
+function startPlay() {
+  isPlaying = true; musicOffset = 0;
+  musicStartTime = audioCtx.currentTime;
+  scheduleNotes(musicStartTime, 0);
+  document.getElementById('playBtn').textContent = '⏸';
+  document.querySelectorAll('.bar-anim').forEach(b => b.classList.remove('paused'));
+  startProgress();
+}
+
+function toggleMusic() {
+  try {
+    initAudio();
+    if (audioCtx.state === 'suspended') { audioCtx.resume().then(doToggle); return; }
+    doToggle();
+  } catch(e){}
+}
+function doToggle() {
+  if (isPlaying) {
+    musicOffset += audioCtx.currentTime - musicStartTime;
+    if (musicOffset >= totalDuration) musicOffset = 0;
+    stopAll(); isPlaying = false;
+    document.getElementById('playBtn').textContent = '▶';
+    document.querySelectorAll('.bar-anim').forEach(b => b.classList.add('paused'));
+    if (progressInterval) clearInterval(progressInterval);
+  } else {
+    isPlaying = true;
+    musicStartTime = audioCtx.currentTime;
+    scheduleNotes(musicStartTime, musicOffset);
+    document.getElementById('playBtn').textContent = '⏸';
+    document.querySelectorAll('.bar-anim').forEach(b => b.classList.remove('paused'));
+    startProgress();
+  }
+}
+
+function seekMusic(e) {
+  const pct = e.offsetX / e.currentTarget.offsetWidth;
+  if (!totalDuration) return;
+  musicOffset = pct * totalDuration;
+  if (isPlaying) { stopAll(); musicStartTime = audioCtx.currentTime; scheduleNotes(musicStartTime, musicOffset); }
+}
+
+function startProgress() {
+  if (progressInterval) clearInterval(progressInterval);
+  progressInterval = setInterval(() => {
+    if (!isPlaying || !audioCtx) return;
+    let el = musicOffset + (audioCtx.currentTime - musicStartTime);
+    if (el >= totalDuration) {
+      el = 0; musicOffset = 0; musicStartTime = audioCtx.currentTime;
+      stopAll(); scheduleNotes(musicStartTime, 0);
+    }
+    const pct = Math.min(100, (el / totalDuration) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    const s = Math.floor(el), tot = Math.floor(totalDuration);
+    document.getElementById('curTime').textContent = Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60);
+    document.getElementById('totTime').textContent = Math.floor(tot/60)+':'+(tot%60<10?'0':'')+(tot%60);
+  }, 100);
+}
+</script>
+</body>
+</html>
+HTMLEOF
+echo "OK"
